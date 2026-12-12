@@ -55,7 +55,7 @@
     "knip": "6.54.0",
     "lefthook": "2.3.2",
     "mockdate": "3.0.5",
-    "msw": "2.15.0",
+    "msw": "3.0.10",
     "next-router-mock": "1.0.5",
     "next-test-api-route-handler": "5.0.7",
     "npm-run-all2": "9.1.0",
