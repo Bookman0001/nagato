@@ -23,7 +23,7 @@
     "@hookform/resolvers": "7.0.12",
     "@vercel/speed-insights": "2.1.1",
     "dayjs": "1.11.23",
-    "next": "16.4.6",
+    "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "7.93.0",
