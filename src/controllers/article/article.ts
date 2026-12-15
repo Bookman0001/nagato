@@ -1,4 +1,3 @@
-import dayjs from 'dayjs'
 import { fetchArticle, fetchDraftArticle } from 'src/repositories/article'
 import type {
   ArticleResponse,
@@ -6,12 +5,13 @@ import type {
   DraftParams,
   DraftArticleResponse,
 } from 'src/types'
+import { convertToDisplayFormat } from 'src/utils/date'
 
 function mappingArticle(article: ArticleResponse): Article {
   const { id, publishedAt, title, description, content } = article
   return {
     id,
-    publishedAt: dayjs(publishedAt).format('YYYY/MM/DD'),
+    publishedAt: convertToDisplayFormat(publishedAt),
     title,
     description,
     content,

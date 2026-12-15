@@ -1,4 +1,3 @@
-import dayjs from 'dayjs'
 import { fetchLatestArtcles } from 'src/repositories/articles'
 import { fetchArticlesIds } from 'src/repositories/articles/articles'
 import { fetchSearchedArticles } from 'src/repositories/client/articles'
@@ -7,6 +6,7 @@ import type {
   PaginationParams,
   ArticlesPagination,
 } from 'src/types'
+import { convertToDisplayFormat } from 'src/utils/date'
 import type { SearchParams } from 'src/utils/zod/searchParams'
 
 function mappingArticles(response: ArticlesResponse): ArticlesPagination {
@@ -15,7 +15,7 @@ function mappingArticles(response: ArticlesResponse): ArticlesPagination {
     const { id, publishedAt, title, description } = article
     return {
       id,
-      publishedAt: dayjs(publishedAt).format('YYYY/MM/DD'),
+      publishedAt: convertToDisplayFormat(publishedAt),
       title,
       description,
     }
