@@ -17,7 +17,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@hookform/resolvers": "7.0.25",
+    "@hookform/resolvers": "7.0.26",
     "@vercel/speed-insights": "2.1.1",
     "dayjs": "1.11.23",
     "next": "16.5.3",
