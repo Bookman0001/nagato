@@ -1,4 +1,3 @@
-import DOMPurify from 'isomorphic-dompurify'
 import { BlogLayout } from 'src/components/templates/blogLayout'
 import { ErrorLayout } from 'src/components/templates/blogLayout/ErrorLayout'
 import { draftArticleController } from 'src/controllers/article'
@@ -47,7 +46,7 @@ export default function Preview({ article, errorMessage }: Props) {
     <BlogLayout article={article}>
       <div
         dangerouslySetInnerHTML={{
-          __html: DOMPurify.sanitize(article.content),
+          __html: article.content,
         }}
       />
     </BlogLayout>
