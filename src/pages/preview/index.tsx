@@ -1,4 +1,3 @@
-import sanitizeHtml from 'sanitize-html'
 import { BlogLayout } from 'src/components/templates/blogLayout'
 import { ErrorLayout } from 'src/components/templates/blogLayout/ErrorLayout'
 import { draftArticleController } from 'src/controllers/article'
@@ -46,7 +45,9 @@ export default function Preview({ article, errorMessage }: Props) {
   return (
     <BlogLayout article={article}>
       <div
-        dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.content) }}
+        dangerouslySetInnerHTML={{
+          __html: article.content,
+        }}
       />
     </BlogLayout>
   )
