@@ -1,7 +1,7 @@
 import { ParsedUrlQuery } from 'querystring'
 
+import DOMPurify from 'isomorphic-dompurify'
 import { GetStaticPaths, GetStaticProps } from 'next'
-import sanitizeHtml from 'sanitize-html'
 import { BlogLayout } from 'src/components/templates/blogLayout'
 import { articleController } from 'src/controllers/article'
 import { articlesController } from 'src/controllers/articles'
@@ -41,7 +41,9 @@ export default function Post({ article }: Props) {
   return (
     <BlogLayout article={article}>
       <div
-        dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.content) }}
+        dangerouslySetInnerHTML={{
+          __html: DOMPurify.sanitize(article.content),
+        }}
       />
     </BlogLayout>
   )
